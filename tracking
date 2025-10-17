@@ -1,0 +1,45 @@
+import React, { useState } from "react";
+
+const AttendanceTracker = () => {
+  // Step 1: Student list
+  const students = ["Alice", "Bob", "Charlie", "David", "Emma"];
+
+  // Step 2: useState to track which students are present
+  const [presentStudents, setPresentStudents] = useState([]);
+
+  // Step 3: Function to handle checkbox changes
+  const handleCheckboxChange = (student) => {
+    if (presentStudents.includes(student)) {
+      // If already marked present, remove them
+      setPresentStudents(presentStudents.filter((name) => name !== student));
+    } else {
+      // Otherwise, add them to the present list
+      setPresentStudents([...presentStudents, student]);
+    }
+  };
+
+  return (
+    <div style={{ padding: "20px", fontFamily: "Arial" }}>
+      <h2>📋 Attendance Tracker</h2>
+      <ul style={{ listStyle: "none", paddingLeft: 0 }}>
+        {students.map((student) => (
+          <li key={student}>
+            <label>
+              <input
+                type="checkbox"
+                checked={presentStudents.includes(student)}
+                onChange={() => handleCheckboxChange(student)}
+              />
+              {student}
+            </label>
+          </li>
+        ))}
+      </ul>
+
+      {/* Step 4: Display count */}
+      <h3>
+        Total Present: {presentStudents.length} / {students.length}
+      </h3>
+    </div>
+  );
+};
